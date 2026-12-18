@@ -22,6 +22,9 @@ document.addEventListener('DOMContentLoaded', function() {
    actual HTML from templates. the 'base' path prefix handles pages
    at different directory depths (../ or ../../ etc) */
 
+// set to true to show the Assignments & Writing section in the sidebar again
+const SHOW_WRITING = false;
+
 // nerd font icon codepoints - private use area chars from the woff2 file
 const ICON_FOLDER = '\u{F024B}';
 const ICON_HTML   = '\uE736';
@@ -70,9 +73,11 @@ function folder(base, treeCh, name, children, isOpen) {
 function buildHeader(config) {
     const base = config.base;
 
-    // breadcrumb always starts /Users/Ben_Bryant then adds parent pages
-    let crumbs = '<span class="breadcrumb__separator">/</span>' +
-        '<a href="' + base + 'index.html">Users</a>' +
+    // breadcrumb always starts ~/Users/Ben_Bryant (the unix home route)
+    // then adds parent pages; "Users" is plain text, not a link
+    let crumbs = '<span class="breadcrumb__root">~</span>' +
+        '<span class="breadcrumb__separator">/</span>' +
+        '<span class="breadcrumb__root">Users</span>' +
         '<span class="breadcrumb__separator">/</span>' +
         '<a href="' + base + 'index.html">Ben_Bryant</a>';
 
@@ -112,10 +117,12 @@ function buildSidebar(base) {
 
                 folder(b, '\u251C', 'Projects',
                     fl(b, 'projects.html', 'html', 'projects.html', '\u251C') +
+                    fl(b, 'projects/knime-cli.html', 'file', 'knime-cli.html', '\u251C') +
                     fl(b, 'projects/gena.html', 'file', 'gena.html', '\u251C') +
-                    fl(b, 'projects/visulus.html', 'file', 'visulus.html', '\u251C') +
-                    fl(b, 'projects/jarvis.html', 'file', 'jarvis.html', '\u251C') +
-                    fl(b, 'projects/tdash.html', 'file', 'tdash.html', '\u2514'),
+                    fl(b, 'projects/noscroll.html', 'file', 'noscroll.html', '\u251C') +
+                    fl(b, 'projects/web-design.html', 'file', 'web-design.html', '\u251C') +
+                    fl(b, 'projects/tdash.html', 'file', 'tdash.html', '\u251C') +
+                    fl(b, 'projects/fashion-mnist.html', 'file', 'fashion-mnist.html', '\u2514'),
                 true) +
 
                 folder(b, '\u251C', 'Personal Blog',
@@ -123,9 +130,13 @@ function buildSidebar(base) {
                     fl(b, 'blog/europe-1.html', 'file', '#1 My Travels Through Europe So Far', '\u251C') +
                     fl(b, 'blog/europe-2.html', 'file', '#2 From Greece to Oxford', '\u251C') +
                     fl(b, 'blog/europe-3.html', 'file', '#3 Lady Margaret Hall, Oxford', '\u251C') +
-                    fl(b, 'blog/europe-4.html', 'file', '#4 Last Two Weeks of Europe', '\u2514'),
+                    fl(b, 'blog/europe-4.html', 'file', '#4 Last Two Weeks of Europe', '\u251C') +
+                    fl(b, 'blog/europe-5.html', 'file', '#5 Through Oslo and Troms\u00F8 to Lofoten', '\u251C') +
+                    fl(b, 'blog/europe-6.html', 'file', '#6 Fjords to Focaccias', '\u2514'),
                 true) +
 
+                // writing section hidden until real PDFs are added; flip SHOW_WRITING to restore
+                (SHOW_WRITING ?
                 folder(b, '\u251C', 'Assignments &amp; Writing',
                     fl(b, 'writing.html', 'html', 'writing.html', '\u251C') +
                     folder(b, '\u251C', 'Economics',
@@ -155,7 +166,8 @@ function buildSidebar(base) {
                         fl(b, 'writing/geography/essay-2.html', 'file', 'Climate change and the reef', '\u251C') +
                         fl(b, 'writing/geography/essay-3.html', 'file', 'Geopolitics of water', '\u2514'),
                     false),
-                true) +
+                true)
+                : '') +
 
                 fl(b, 'resume.html', 'html', 'resume.html', '\u251C') +
                 fl(b, 'contact.html', 'html', 'contact.html', '\u251C') +
@@ -460,3 +472,4 @@ function initResumeTree() {
         resizeTimer = setTimeout(buildAll, 150);
     });
 }
+

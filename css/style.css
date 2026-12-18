@@ -158,6 +158,25 @@ code {
     border-radius: 2px;
 }
 
+/* Terminal output block for CLI project pages */
+.terminal-block {
+    font-family: var(--font-family);
+    background: var(--background2);
+    color: var(--foreground1);
+    border: 1px solid var(--accent3);
+    padding: var(--pane-padding);
+    margin-bottom: 1em;
+    overflow-x: auto;
+    white-space: pre;
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+
+.terminal-block code {
+    background: none;
+    padding: 0;
+}
+
 
 /* ============================================================
    4. PANE COMPONENT
@@ -324,6 +343,10 @@ good for each of the main panes
 
 .breadcrumb a:hover {
     color: var(--accent1);
+}
+
+.breadcrumb__root {
+    color: var(--foreground1);
 }
 
 .breadcrumb__separator {
@@ -569,6 +592,17 @@ good for each of the main panes
     display: block;
 }
 
+/* GitHub contribution graph: wide and short, so it gets a little
+   more width than a photo to keep the squares readable */
+.content-section__img--graph {
+    width: 380px;
+}
+
+/* Section that must start below a floated image above it */
+.content-section--clear {
+    clear: both;
+}
+
 
 /* ============================================================
    9. CARDS
@@ -581,6 +615,21 @@ good for each of the main panes
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     margin-top: 1.5rem;
+    align-items: start;
+}
+
+/* Cards sit in two independent columns (like the writing page's
+   subject tree), so a short card pulls the cards below it up
+   instead of stretching to match its row. */
+.card-grid__col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* vertical spacing between stacked cards matches the column gap */
+.card-grid__col > .card + .card {
+    margin-top: 1rem;
 }
 
 .card {
@@ -1147,6 +1196,18 @@ good for each of the main panes
     border: 1px solid var(--accent2);
 }
 
+/* Screenshots inside project pages — bordered like other panes,
+   with breathing room above and below; --narrow caps charts so they
+   don't fill the whole pane */
+.project-figure {
+    border: 1px solid var(--accent2);
+    margin: 1em 0 1.5em;
+}
+
+.project-figure--narrow {
+    max-width: 560px;
+}
+
 /* Image gallery — side by side at bottom of article, wraps on smaller screens */
 .article-gallery {
     display: flex;
@@ -1240,6 +1301,10 @@ good for each of the main panes
     .content-section__img {
         width: 180px;
     }
+
+    .content-section__img--graph {
+        width: 260px;
+    }
 }
 
 /* --- Mobile --- */
@@ -1296,8 +1361,6 @@ good for each of the main panes
     }
 
     .welcome-aside img:first-child {
-        max-height: 300px;
-        object-position: top;
     }
 
     .content-section__img {
