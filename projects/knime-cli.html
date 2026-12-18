@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KNIME CLI — Ben Bryant</title>
-    <link rel="stylesheet" href="../css/style.css?v=202612182240">
+    <link rel="stylesheet" href="../css/style.css?v=202612182246">
 </head>
 <body>
     <!-- Mobile overlay backdrop for sidebar -->
@@ -72,6 +72,21 @@ saved KNIME_project2</code></pre>
                     </div>
 
                     <div class="content-section">
+                        <h2>~/in-practice</h2>
+                        <p>The real test was a group project for a data analytics subject at Bocconi: predicting which of 50,000 e-commerce customers would churn. I used knime-cli, with AI agents driving it, to build the entire modelling workflow in KNIME. The data was split 35,000 for training and 15,000 for testing, stratified so both held the same 28.9% churn rate. The workflow compares four model families (logistic regression, a decision tree, a random forest and gradient boosted trees). Each one gets its own tuning loop that picks settings on validation AUC, then a tie rule that prefers the simplest setting within 0.002 of the best, then a refit on all the training rows. After that come the choice of family, a cost-based cut-off and a single scoring of the test set once everything else was frozen. The CLI added and wired the nodes, set their settings, ran them, read result tables back and exported the canvas and charts for our report.</p>
+                        <a href="../images/knime-cli/churn-workflow.png"><img class="project-figure" src="../images/knime-cli/churn-workflow.png" alt="A large KNIME workflow: a data preparation block, four tuning-and-refit bands for logistic regression, decision tree, random forest and gradient boosted trees, a model choice and cut-off block, a test block and a cross-validation stability block"></a>
+                        <p>On the 15,000 held-out customers, always guessing "stays" is right 71.1% of the time. Against that baseline:</p>
+                        <ul>
+                            <li>Test AUC was 0.79 for logistic regression, 0.90 for the decision tree, and 0.93 for both the random forest and gradient boosting.</li>
+                            <li>At the chosen cut-off the random forest caught 85.6% of the customers who churned (3,709 of 4,335), and 81.5% of the customers it flagged really did churn.</li>
+                            <li>Ranking customers by score, the top 20% contained 66% of all churners and the top 30% contained 85%, so a retention team could reach most at-risk customers with a fraction of the effort.</li>
+                            <li>Customer service calls and customer lifetime value were the strongest drivers of churn, followed by age, discount and cart abandonment.</li>
+                            <li>Every model was rebuilt in Python as a check, and the KNIME and Python test AUCs agreed to within 0.006.</li>
+                        </ul>
+                        <p>We were also careful about what the data could not tell us. Two simple rules (high lifetime value with six or more service calls, and young customers with small discounts) caught 1,796 test customers who all churned. That looked more like how the dataset was generated than real behaviour, so we reported the models' performance with those customers removed as well, where AUC was still about 0.88. The 5:1 cost ratio behind the cut-off was an assumption, not a measured figure, and we labelled it that way.</p>
+                    </div>
+
+                    <div class="content-section">
                         <h2>~/how-it-works</h2>
                         <p>The project has two parts. A Java extension, installed through a KNIME update site, opens a local API inside KNIME. A TypeScript CLI, published on npm, talks to that API.</p>
                         <p>Most of the work went into KNIME's internals. KNIME's gateway expects a single client, and calling it naively freezes the editor, so knime-cli reads workflows through its own endpoints and only lets through calls that are checked to be safe. Adding and wiring nodes uses the editor's own commands, so structural edits land on KNIME's normal undo stack. Settings go through the same path as a node dialog's OK button, so they work for every node rather than a supported list, and secrets are never read or written.</p>
@@ -106,6 +121,6 @@ saved KNIME_project2</code></pre>
 
     </div>
     <script>window.PAGE = { base: '../', title: 'KNIME CLI', breadcrumb: [['Projects', 'projects.html']] };</script>
-    <script src="../js/script.js?v=202612182240"></script>
+    <script src="../js/script.js?v=202612182246"></script>
 </body>
 </html>
