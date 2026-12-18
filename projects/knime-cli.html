@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KNIME CLI — Ben Bryant</title>
+    <link rel="stylesheet" href="../css/style.css?v=202612182240">
+</head>
+<body>
+    <!-- Mobile overlay backdrop for sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="site-layout">
+        <!-- Header, sidebar, footer injected by initSharedComponents() -->
+        <header class="site-header"></header>
+        <aside class="site-sidebar" id="sidebar"></aside>
+
+        <!-- ============================================
+             PANE 2: MAIN CONTENT — KNIME CLI
+             ============================================ -->
+        <main class="site-main" data-label="2: KNIME CLI">
+            <section class="pane pane--active" data-pane="2: KNIME CLI">
+                <div class="main-content">
+
+                    <h1>KNIME CLI<span class="cursor">&#9608;</span></h1>
+
+                    <img src="../images/knime-cli.png" alt="KNIME Command Line logo: unofficial local API, CLI and MCP" class="content-section__img">
+
+                    <p>KNIME CLI lets you drive a running KNIME Analytics Platform from the terminal, from scripts and from AI agents. KNIME is great for building data workflows visually, but it had no way to be controlled from outside. With knime-cli you can read workflows, add and wire nodes, patch settings, run pipelines and pull results out, all live in the KNIME window you already have open.</p>
+
+                    <p>Other ways to automate KNIME exist. Batch mode runs saved workflows headless, scripts can generate workflow files offline, and KNIME's official MCP server works with workflows deployed to Business Hub. None of them work on the workflow open in front of you, which is the gap this project fills.</p>
+
+                    <div class="content-section">
+                        <h2>~/demo</h2>
+                        <p>A real run: one declarative spec builds a five-node sales pipeline (read a CSV, work out revenue per order, total it by category, sort it and chart it), runs it, and pulls the results and pictures straight out of KNIME.</p>
+                        <pre class="terminal-block"><code>$ cat pipeline.json
+{ "prefix": "demo:",
+  "nodes": [
+    { "key": "sales",       "alias": "csv-reader",   "settings": { "source.path.path": "sales.csv" } },
+    { "key": "revenue",     "alias": "java-snippet", "settings": { "expression": "return $units$ * $unit_price$;" } },
+    { "key": "by_category", "alias": "groupby",      "preset":   { "name": "aggregate", "groupBy": ["category"] } },
+    { "key": "sort",        "factory": "...SorterNodeFactory" },
+    { "key": "chart",       "alias": "bar-chart" } ] }
+
+$ knime status
+KNIME 5.12.0, pid 59771, ready
+
+$ knime apply pipeline.json
++ add demo:sales (csv-reader)
++ add demo:revenue (java-snippet)
++ add demo:by_category (groupby)
++ add demo:sort (Sorter)
++ add demo:chart (bar-chart)
+4 executed, 0 not executed (0.1 s)
+
+$ knime node table demo:sort --limit 3 --csv
+RowID,category,Sum(revenue)
+Row1,Electronics,51842.96
+Row3,Home,16395.489999999998
+Row0,Apparel,7927.110000000003
+
+$ knime node image demo:chart --enable -o chart.png
+wrote chart.png (PNG, 800 x 480)
+
+$ knime workflow svg -o workflow.svg
+$ knime save
+saved KNIME_project2</code></pre>
+                        <p>The spec above is shortened; settings and connections are trimmed for space. The canvas below is the workflow it built, exported with <code>knime workflow svg</code>. Every node landed through KNIME's normal editing commands, so it is all there to inspect, tweak by hand or undo with &#8984;Z.</p>
+                        <img class="project-figure" src="../images/knime-cli/workflow.png" alt="KNIME canvas with five executed nodes in a row: demo:sales, demo:revenue, demo:by_category, demo:sort and demo:chart">
+                        <p>And the bar chart, pulled out of the Bar Chart node with <code>knime node image</code>, no export dialog needed:</p>
+                        <img class="project-figure project-figure--narrow" src="../images/knime-cli/chart.png" alt="Bar chart of total revenue by category: Electronics about 51,800, Home 16,400, Apparel 7,900, Toys 4,700 and Grocery 4,000">
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/how-it-works</h2>
+                        <p>The project has two parts. A Java extension, installed through a KNIME update site, opens a local API inside KNIME. A TypeScript CLI, published on npm, talks to that API.</p>
+                        <p>Most of the work went into KNIME's internals. KNIME's gateway expects a single client, and calling it naively freezes the editor, so knime-cli reads workflows through its own endpoints and only lets through calls that are checked to be safe. Adding and wiring nodes uses the editor's own commands, so structural edits land on KNIME's normal undo stack. Settings go through the same path as a node dialog's OK button, so they work for every node rather than a supported list, and secrets are never read or written.</p>
+                        <p>Pipelines can also be described as JSON. <code>knime apply</code> builds a pipeline idempotently by label, running upstream nodes first because many KNIME nodes only show their settings once their inputs have data.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/built-for-agents</h2>
+                        <p>Every command takes <code>--json</code>, never prompts, and fails with a stable exit code, a cause and a suggested next step. <code>knime guide</code> teaches an agent with no KNIME background what it needs to know, and a catalogue of verified nodes and settings keeps agents on known-good paths.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/tech-stack</h2>
+                        <div class="card__tags">
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Java</span>
+                            <span class="tag">Eclipse / OSGi</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MCP</span>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/links</h2>
+                        <p><a href="https://github.com/ben47203/knime-cli" class="tui-btn tui-btn--t4">&gt; View on GitHub</a></p>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer"></footer>
+
+    </div>
+    <script>window.PAGE = { base: '../', title: 'KNIME CLI', breadcrumb: [['Projects', 'projects.html']] };</script>
+    <script src="../js/script.js?v=202612182240"></script>
+</body>
+</html>

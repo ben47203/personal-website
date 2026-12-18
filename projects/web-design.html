@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Design — Ben Bryant</title>
+    <link rel="stylesheet" href="../css/style.css?v=202612182240">
+</head>
+<body>
+    <!-- Mobile overlay backdrop for sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="site-layout">
+        <!-- Header, sidebar, footer injected by initSharedComponents() -->
+        <header class="site-header"></header>
+        <aside class="site-sidebar" id="sidebar"></aside>
+
+        <!-- ============================================
+             PANE 2: MAIN CONTENT — Web Design
+             ============================================ -->
+        <main class="site-main" data-label="2: Web Design">
+            <section class="pane pane--active" data-pane="2: Web Design">
+                <div class="main-content">
+
+                    <h1>WEB DESIGN<span class="cursor">&#9608;</span></h1>
+
+                    <p>While trying to get a startup off the ground, I found that a product is only half the pitch. The other half is how it looks the first time someone lands on it. Gena and Visulus both needed a website that made a small, early team look credible to businesses, so I built them myself.</p>
+
+                    <p>Rather than starting from a blank page, I extended existing templates and component libraries and reshaped them until they fitted each brand. That kept the build fast and let me spend my time on what makes a landing page work: clear copy, a strong hero, subtle motion and a lead form that books a meeting.</p>
+
+                    <div class="content-section">
+                        <h2>~/gena</h2>
+                        <img src="../images/gena.png" alt="Gena landing page hero">
+                        <p>A dark, warm landing page for an AI collections agent. Animated orange line-work in the hero sets the tone, followed by sections on pain points, how it works, compliance, accounting integrations and a demo request form that stores leads and sends confirmation emails.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/visulus</h2>
+                        <img src="../images/web-design.png" alt="Visulus landing page hero">
+                        <p>A light, editorial site for a studio building systems for industrial businesses, such as construction, mining, oil and gas, and equipment hire. Large type, a rotating headline and animated geometric backgrounds give it a technical but approachable feel. A lead form captures enquiries.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/tech-stack</h2>
+                        <div class="card__tags">
+                            <span class="tag">Next.js</span>
+                            <span class="tag">React</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Tailwind CSS</span>
+                            <span class="tag">shadcn/ui</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer"></footer>
+
+    </div>
+    <script>window.PAGE = { base: '../', title: 'Web Design', breadcrumb: [['Projects', 'projects.html']] };</script>
+    <script src="../js/script.js?v=202612182240"></script>
+</body>
+</html>

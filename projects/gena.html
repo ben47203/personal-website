@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gena — Ben Bryant</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=202612182240">
 </head>
 <body>
     <!-- Mobile overlay backdrop for sidebar -->
@@ -24,28 +24,43 @@
 
                     <h1>GENA<span class="cursor">&#9608;</span></h1>
 
-                    <p>Gena is an AI-powered automated collections system built for Australian businesses. It uses natural-sounding voice calls and personalised emails to contact customers with overdue invoices, integrating directly with accounting platforms like Xero and MYOB. The system ensures full compliance with Australian regulations including the ACCC, ASIC, Privacy Act, and ACMA guidelines.</p>
+                    <p>Gena is an AI voice agent that collects overdue invoices for Australian businesses. It syncs unpaid invoices from Xero and MYOB, then calls customers in natural Australian English to follow up on payment. It also sends personalised emails and keeps a full audit trail of every interaction.</p>
 
-                    <p>The voice engine uses Pipecat for real-time AI conversations, with a cross-regional architecture that processes voice in the US for low latency while keeping all customer data and call recordings in Australia for data sovereignty. Calls are recorded in stereo WAV format and archived to S3, with full metadata extraction for audit trails.</p>
+                    <div class="content-section">
+                        <h2>~/demo</h2>
+                        <p>A demo video of a live collections call is coming soon.</p>
+                    </div>
 
-                    <p>The platform features a React dashboard for managing campaigns, reviewing call transcripts, and monitoring collection performance. Multiple AI providers can be swapped via environment variables, supporting Deepgram, Groq, Cartesia, and AWS alternatives for speech-to-text, language models, and text-to-speech.</p>
+                    <div class="content-section">
+                        <h2>~/architecture</h2>
+                        <p>Gena runs as a few separate services:</p>
+                        <div class="article-content"><ul>
+                            <li><strong>API service (FastAPI).</strong> Manages campaigns, collection strategies, message templates, integrations and webhooks. It uses async SQLAlchemy on PostgreSQL, with Alembic migrations, and Redis for rate limiting and coordination.</li>
+                            <li><strong>Voice server (Pipecat).</strong> A WebSocket server that runs each live call as a real-time pipeline: speech-to-text, a language model and text-to-speech. Telephony is bridged through Jambonz. Deepgram, Groq, Cartesia and AWS models can be swapped through configuration.</li>
+                            <li><strong>Conversation flow engine.</strong> Each call follows a structured flow, not a free-form chat. The flow covers verifying who answered, explaining the overdue amount, negotiating a payment date and handling disputes, so calls stay on script and can be tested automatically.</li>
+                            <li><strong>Scheduler and sync.</strong> Background jobs pull invoices from Xero and MYOB, build the context for each call and queue calls inside permitted hours. After each call, the transcript is summarised.</li>
+                            <li><strong>React dashboard.</strong> A Vite and React frontend for running campaigns, reviewing transcripts and tracking results.</li>
+                        </ul></div>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/compliance</h2>
+                        <p>Debt collection in Australia is tightly regulated, so compliance is its own module rather than an afterthought. Before every contact, Gena checks permitted calling hours in the debtor's time zone, public holidays by state and limits on how often someone is contacted. Every decision is written to an audit log, in line with ACCC and ASIC debt collection guidelines, the Privacy Act and ACMA rules.</p>
+                        <p>Voice processing runs in the US to keep latency low, but customer data and call recordings stay in Australia for data sovereignty.</p>
+                    </div>
 
                     <div class="content-section">
                         <h2>~/tech-stack</h2>
                         <div class="card__tags">
                             <span class="tag">Python</span>
                             <span class="tag">FastAPI</span>
-                            <span class="tag">React</span>
                             <span class="tag">Pipecat</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Redis</span>
                             <span class="tag">AWS</span>
-                            <span class="tag">Jambonz</span>
+                            <span class="tag">React</span>
+                            <span class="tag">TypeScript</span>
                         </div>
-                    </div>
-
-                    <!-- Placeholder screenshot -->
-                    <div class="content-section">
-                        <h2>~/screenshot</h2>
-                        <img src="../images/gena.png" alt="Screenshot of the Gena collections dashboard">
                     </div>
 
                 </div>
@@ -55,6 +70,6 @@
 
     </div>
     <script>window.PAGE = { base: '../', title: 'Gena', breadcrumb: [['Projects', 'projects.html']] };</script>
-    <script src="../js/script.js"></script>
+    <script src="../js/script.js?v=202612182240"></script>
 </body>
 </html>

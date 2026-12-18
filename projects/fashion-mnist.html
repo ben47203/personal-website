@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionMNIST Classifier — Ben Bryant</title>
+    <link rel="stylesheet" href="../css/style.css?v=202612182240">
+</head>
+<body>
+    <!-- Mobile overlay backdrop for sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="site-layout">
+        <!-- Header, sidebar, footer injected by initSharedComponents() -->
+        <header class="site-header"></header>
+        <aside class="site-sidebar" id="sidebar"></aside>
+
+        <!-- ============================================
+             PANE 2: MAIN CONTENT — FashionMNIST Classifier
+             ============================================ -->
+        <main class="site-main" data-label="2: FashionMNIST Classifier">
+            <section class="pane pane--active" data-pane="2: FashionMNIST Classifier">
+                <div class="main-content">
+
+                    <h1>FASHIONMNIST CLASSIFIER<span class="cursor">&#9608;</span></h1>
+
+                    <p>This is a neural network that classifies 28x28 greyscale images of clothing into ten categories. I built it in PyTorch as a homework project for the University of Oxford, Lady Margaret Hall "AI and ML: Theory and Practice" summer programme (June to July 2025), which I completed with First Class Honours overall.</p>
+
+                    <p>The brief only asked for something above 70% test accuracy. I wanted to see how far a plain fully connected network could go with careful tuning, so I built a configurable network, tracked every run in a results table, and worked through 20 configurations. The final models sit at roughly 89% test accuracy.</p>
+
+                    <div class="content-section">
+                        <h2>~/the-data</h2>
+                        <p>FashionMNIST has 60,000 training images and 10,000 test images across ten classes: T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag and Ankle boot. I split the training set into 50,000 images for training and 10,000 for validation, so the test set stayed untouched until I was comparing finished models.</p>
+                        <img src="../images/fashion-mnist/sample-classes.png" alt="One example image from each of the ten FashionMNIST classes, shown as small greyscale thumbnails with their labels">
+                        <p>Training images were augmented with a random rotation of up to 10 degrees and a random horizontal flip. Everything was normalised with a mean and standard deviation of 0.5, which maps pixel values into the range [-1, 1]. Validation and test images were only normalised.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/the-model</h2>
+                        <p>Rather than hardcode one architecture, I wrote a <code>Fully_Connected_Network</code> class that takes the depth, width, activation function and dropout rate as arguments. Every hidden layer is a linear layer, an activation, then dropout, and a final linear layer outputs the ten class scores. That made it quick to compare very different shapes without rewriting anything.</p>
+                        <pre class="terminal-block"><code>class Fully_Connected_Network(nn.Module):
+    def __init__(self, depth=1, width=512, non_lin_function=nn.ReLU, dropout_rate=0):
+        ...
+        self.layers.append(nn.Linear(IMG_SIZE**2, width))
+        self.layers.append(non_lin_function())
+        self.layers.append(nn.Dropout(dropout_rate))
+        for i in range(1, depth):
+            self.layers.append(nn.Linear(width, width))
+            self.layers.append(non_lin_function())
+            self.layers.append(nn.Dropout(dropout_rate))
+        self.output_layer = nn.Linear(width, NUM_CLASSES)</code></pre>
+                        <p>The final configuration used 3 hidden layers of 550 neurons, LeakyReLU activations and a dropout rate of 0.2. I trained it for 30 epochs with a batch size of 128, the Adam optimiser at a learning rate of 0.001, and a cosine annealing schedule that decays the learning rate smoothly to zero. Training ran on the GPU in my Mac through PyTorch's MPS backend.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/experiment-tracking</h2>
+                        <p>Early on I was changing settings by hand and losing track of what had worked. So I wrote a small tracking system that saved the architecture, training parameters, final losses and accuracies for every run into a dictionary, then displayed them as a pandas table. By the end it held 20 configurations.</p>
+                        <p>Reading down the table told a clear story:</p>
+                        <ul>
+                            <li>My first SGD runs were very sensitive to the learning rate. A rate of 0.8 diverged to NaN and sat at 10% accuracy, while 0.02 to 0.023 worked well.</li>
+                            <li>Dropout of 0.5 was too aggressive. Lowering it to 0.3, then 0.2, lifted test accuracy from 85.4% to 88.3% and then 89.0%.</li>
+                            <li>Bigger was not better. A 6-layer, 784-wide network scored 85.4%, whereas 3 layers of 600 neurons reached 89.0%.</li>
+                            <li>Switching to Adam with LeakyReLU gave the best single result, at 89.12% test accuracy (3 layers, 600 wide, dropout 0.2).</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/results</h2>
+                        <p>The training curves below come from the final 3-layer, 550-wide model. Training accuracy finished at 90.56% and validation accuracy at 89.46%, with validation loss flattening out around 0.28. The validation curve is noisier than I would like, but the gap to training stays small.</p>
+                        <img src="../images/fashion-mnist/training-curves.png" alt="Two line charts over 30 epochs. Loss falls from about 0.64 to 0.24 for training and to 0.28 for validation. Accuracy rises to about 90.6% for training and 89.5% for validation">
+                        <p>On the 10,000 test images that model scored 89.01%, with a test loss of 0.3137. Across the tracked runs, the best validation accuracy was 89.71% and the best test accuracy was 89.12%.</p>
+
+                        <h3>Per-class accuracy</h3>
+                        <p>Trousers and bags were easiest, both at 0.97, followed by sandals (0.96), sneakers and ankle boots (both 0.95). Shirts were by far the hardest at 0.70.</p>
+                        <img src="../images/fashion-mnist/confusion-matrix.png" alt="Confusion matrix heatmap of true against predicted classes. A strong dark diagonal shows most predictions are correct, with the paler Shirt cell and off-diagonal shading between T-shirt/top, Pullover, Coat and Shirt">
+                        <p>The confusion matrix shows why. Shirts are most often mistaken for T-shirts, then coats and pullovers, which makes sense because they are visually similar at 28x28 pixels.</p>
+
+                        <h3>Confidence</h3>
+                        <p>The model is reasonably well calibrated. Its average confidence was 0.935 on correct predictions and 0.678 on incorrect ones, so low confidence is a decent warning sign that a prediction might be wrong.</p>
+                        <img src="../images/fashion-mnist/sample-predictions.png" alt="A grid of twelve test images with true label, predicted label and confidence. Eleven are correct in green and one dress misclassified as a shirt is shown in red with 0.765 confidence">
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/what-i-learnt</h2>
+                        <ul>
+                            <li>Tracking experiments from the start is worth the effort. The results table made patterns obvious that I would have missed run by run.</li>
+                            <li>Regularisation needs balance. Too much dropout hurt, and more parameters did not guarantee better results.</li>
+                            <li>The best validation run also gave the strongest generalisation to the test set, which gave me confidence the tuning had not just overfit the validation data.</li>
+                            <li>A fully connected network struggles with similar-looking classes like shirts. Converging layer widths, or a convolutional network, would be my next experiments.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/tech-stack</h2>
+                        <div class="card__tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">scikit-learn</span>
+                            <span class="tag">pandas</span>
+                            <span class="tag">Matplotlib</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer"></footer>
+
+    </div>
+    <script>window.PAGE = { base: '../', title: 'FashionMNIST Classifier', breadcrumb: [['Projects', 'projects.html']] };</script>
+    <script src="../js/script.js?v=202612182240"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>noscroll — Ben Bryant</title>
+    <link rel="stylesheet" href="../css/style.css?v=202612182240">
+</head>
+<body>
+    <!-- Mobile overlay backdrop for sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="site-layout">
+        <!-- Header, sidebar, footer injected by initSharedComponents() -->
+        <header class="site-header"></header>
+        <aside class="site-sidebar" id="sidebar"></aside>
+
+        <!-- ============================================
+             PANE 2: MAIN CONTENT — noscroll
+             ============================================ -->
+        <main class="site-main" data-label="2: noscroll">
+            <section class="pane pane--active" data-pane="2: noscroll">
+                <div class="main-content">
+
+                    <h1>NOSCROLL<span class="cursor">&#9608;</span></h1>
+
+                    <p>noscroll is a stubborn website and app blocker for macOS. Most blockers fail because turning them off takes one click. With noscroll, every change that loosens it (unblocking a site, raising a limit or stopping it) goes into a queue and waits. You choose what the wait needs: a password and a 10-minute cooldown, or no password and a 24-hour delay. Changes that tighten it apply straight away.</p>
+
+                    <p>It is a single dependency-free bash script. It watches Safari and Chromium-based browsers, closes matching tabs within about two seconds, quits blocked apps and restarts itself if it is killed.</p>
+
+                    <div class="content-section">
+                        <h2>~/demo</h2>
+                        <pre class="terminal-block"><code>$ noscroll block reddit.com instagram.com
+Blocked reddit.com.
+Blocked instagram.com.
+
+$ noscroll limit youtube.com 30m
+Limited youtube.com to 30m/day.
+
+$ noscroll block app:Discord outside 9am-5pm weekdays
+Downtime for app:discord: blocked outside 09:00–17:00 weekdays.
+
+$ noscroll unblock reddit.com
+Password to unblock:
+Queued #1: Unblock reddit.com
+Takes effect in 10m. Changed your mind? noscroll cancel 1</code></pre>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/features</h2>
+                        <div class="article-content"><ul>
+                            <li><strong>Domain-aware blocking.</strong> <code>reddit.com</code> covers <code>old.reddit.com</code>, but <code>x.com</code> doesn't catch <code>netflix.com</code>. Paths, keywords and allow-list exceptions are supported too.</li>
+                            <li><strong>Daily time limits and downtime.</strong> For example, 30 minutes of YouTube a day, counted only while the tab is in front, or a site blocked every night from 10 pm.</li>
+                            <li><strong>Apps as well as sites.</strong> <code>app:Discord</code> works anywhere a site does.</li>
+                            <li><strong>Discreet mode.</strong> Rules can be entered hex-encoded, so blocked site names never sit in plain text or in shell history.</li>
+                        </ul></div>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/hard-to-break</h2>
+                        <p>The interesting engineering is in making it resistant to the person who installed it. A main agent and a watchdog agent restart each other. State files are signed, made immutable and restored automatically if they are edited or deleted, even if the signing key is replaced. A swapped or deleted binary is put back, and upgrades go through the same queue as everything else. Despite all that it stays light on battery, using about 1–1.5% of one CPU core.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/tech-stack</h2>
+                        <div class="card__tags">
+                            <span class="tag">Bash</span>
+                            <span class="tag">AppleScript</span>
+                            <span class="tag">launchd</span>
+                            <span class="tag">OpenSSL</span>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>~/links</h2>
+                        <p><a href="https://github.com/ben47203/noscroll" class="tui-btn tui-btn--t4">&gt; View on GitHub</a></p>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer"></footer>
+
+    </div>
+    <script>window.PAGE = { base: '../', title: 'noscroll', breadcrumb: [['Projects', 'projects.html']] };</script>
+    <script src="../js/script.js?v=202612182240"></script>
+</body>
+</html>

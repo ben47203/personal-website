@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects — Ben Bryant</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=202612182240">
 </head>
 <body>
     <!-- Mobile overlay backdrop for sidebar -->
@@ -27,66 +27,100 @@
 
                     <div class="card-grid">
 
-                        <!-- Gena -->
-                        <div class="card" data-label="2.0: Gena">
-                            <img src="images/gena.png" alt="Gena project screenshot" class="card__image">
-                            <div class="card__body">
-                                <h3 class="card__title"><a href="projects/gena.html">Gena</a></h3>
-                                <p class="card__excerpt">AI-powered voice collections system for Australian businesses. Natural-sounding calls and personalised emails with full regulatory compliance.</p>
-                                <div class="card__tags">
-                                    <span class="tag">Python</span>
-                                    <span class="tag">FastAPI</span>
-                                    <span class="tag">React</span>
-                                    <span class="tag">Pipecat</span>
+                        <div class="card-grid__col">
+
+                            <!-- KNIME CLI -->
+                            <div class="card" data-label="2.0: KNIME CLI">
+                                <img src="images/knime-cli.png" alt="KNIME CLI logo" class="card__image">
+                                <div class="card__body">
+                                    <h3 class="card__title"><a href="projects/knime-cli.html">KNIME CLI</a></h3>
+                                    <p class="card__excerpt">Drive a running KNIME Analytics Platform from the terminal, scripts and AI agents. Live edits on the canvas, with undo.</p>
+                                    <div class="card__tags">
+                                    <span class="tag">TypeScript</span>
+                                    <span class="tag">Java</span>
+                                    <span class="tag">Node.js</span>
+                                    <span class="tag">Eclipse / OSGi</span>
+                                </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Visulus -->
-                        <div class="card" data-label="2.1: Visulus">
-                            <img src="images/visulus.png" alt="Visulus project screenshot" class="card__image">
-                            <div class="card__body">
-                                <h3 class="card__title"><a href="projects/visulus.html">Visulus</a></h3>
-                                <p class="card__excerpt">B2B SaaS platform for asset lifecycle management. Warranty, compliance, and risk tracking with multi-tenant row-level security.</p>
-                                <div class="card__tags">
+                            <!-- Web Design -->
+                            <div class="card" data-label="2.3: Web Design">
+                                <img src="images/web-design.png" alt="Visulus landing page" class="card__image">
+                                <div class="card__body">
+                                    <h3 class="card__title"><a href="projects/web-design.html">Web Design</a></h3>
+                                    <p class="card__excerpt">Landing pages for Gena and Visulus, built while trying to start a startup by extending templates into polished, on-brand sites.</p>
+                                    <div class="card__tags">
+                                    <span class="tag">Next.js</span>
                                     <span class="tag">React</span>
                                     <span class="tag">TypeScript</span>
+                                    <span class="tag">Tailwind CSS</span>
+                                </div>
+                                </div>
+                            </div>
+
+                            <!-- FashionMNIST -->
+                            <div class="card" data-label="2.5: FashionMNIST">
+                                <img src="images/fashion-mnist/sample-classes.png" alt="One example image from each of the 10 FashionMNIST clothing classes" class="card__image">
+                                <div class="card__body">
+                                    <h3 class="card__title"><a href="projects/fashion-mnist.html">FashionMNIST Classifier</a></h3>
+                                    <p class="card__excerpt">A PyTorch neural network that classifies clothing images with about 89% accuracy, tuned across 20 tracked experiments at Lady Margaret Hall, Oxford.</p>
+                                    <div class="card__tags">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">PyTorch</span>
+                                    <span class="tag">scikit-learn</span>
+                                    <span class="tag">Matplotlib</span>
+                                </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="card-grid__col">
+
+                            <!-- Gena -->
+                            <div class="card" data-label="2.1: Gena">
+                                <div class="card__body">
+                                    <h3 class="card__title"><a href="projects/gena.html">Gena</a></h3>
+                                    <p class="card__excerpt">AI voice agent that collects overdue invoices for Australian businesses. Syncs with Xero and MYOB, with compliance built in.</p>
+                                    <div class="card__tags">
+                                    <span class="tag">Python</span>
                                     <span class="tag">FastAPI</span>
+                                    <span class="tag">Pipecat</span>
                                     <span class="tag">PostgreSQL</span>
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Jarvis -->
-                        <div class="card" data-label="2.2: Jarvis">
-                            <img src="images/jarvis.png" alt="Jarvis project screenshot" class="card__image">
-                            <div class="card__body">
-                                <h3 class="card__title"><a href="projects/jarvis.html">Jarvis</a></h3>
-                                <p class="card__excerpt">Personal context assistant running as an MCP server for Claude. Unified search across WhatsApp, iMessage, email, and Facebook with a React dashboard.</p>
-                                <div class="card__tags">
-                                    <span class="tag">Python</span>
-                                    <span class="tag">SQLite</span>
-                                    <span class="tag">MCP</span>
-                                    <span class="tag">React</span>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Tdash -->
-                        <div class="card" data-label="2.3: Tdash">
-                            <img src="images/tdash.png" alt="Tdash project screenshot" class="card__image">
-                            <div class="card__body">
-                                <h3 class="card__title"><a href="projects/tdash.html">Tdash</a></h3>
-                                <p class="card__excerpt">Terminal dashboard for tmux with live system stats, ASCII-art window layouts, Claude Code session detection, and API usage tracking.</p>
-                                <div class="card__tags">
+                            <!-- noscroll -->
+                            <div class="card" data-label="2.2: noscroll">
+                                <div class="card__body">
+                                    <h3 class="card__title"><a href="projects/noscroll.html">noscroll</a></h3>
+                                    <p class="card__excerpt">A stubborn website and app blocker for macOS. Anything that loosens it waits in a queue. Pure bash, with a self-healing watchdog.</p>
+                                    <div class="card__tags">
+                                    <span class="tag">Bash</span>
+                                    <span class="tag">AppleScript</span>
+                                    <span class="tag">launchd</span>
+                                    <span class="tag">OpenSSL</span>
+                                </div>
+                                </div>
+                            </div>
+
+                            <!-- Tdash -->
+                            <div class="card" data-label="2.4: Tdash">
+                                <img src="images/tdash.png" alt="Tdash project screenshot" class="card__image">
+                                <div class="card__body">
+                                    <h3 class="card__title"><a href="projects/tdash.html">Tdash</a></h3>
+                                    <p class="card__excerpt">Terminal dashboard for tmux with live system stats, ASCII-art window layouts, Claude Code session detection, and API usage tracking.</p>
+                                    <div class="card__tags">
                                     <span class="tag">Bash</span>
                                     <span class="tag">tmux</span>
                                     <span class="tag">jq</span>
-                                    <span class="tag">macOS</span>
+                                </div>
                                 </div>
                             </div>
-                        </div>
 
+                        </div>
                     </div>
 
                 </div>
@@ -96,6 +130,6 @@
 
     </div>
     <script>window.PAGE = { base: '', title: 'Projects', breadcrumb: [] };</script>
-    <script src="js/script.js"></script>
+    <script src="js/script.js?v=202612182240"></script>
 </body>
 </html>
