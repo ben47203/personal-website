@@ -698,6 +698,12 @@ good for each of the main panes
     color: var(--accent2);
 }
 
+.card__meta {
+    color: var(--foreground3);
+    font-size: 0.8em;
+    margin: -0.3em 0 0.6em;
+}
+
 .card__excerpt {
     color: var(--foreground2);
     font-size: 0.9em;

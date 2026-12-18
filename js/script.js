@@ -127,12 +127,12 @@ function buildSidebar(base) {
 
                 folder(b, '\u251C', 'Personal Blog',
                     fl(b, 'blog.html', 'html', 'blog.html', '\u251C') +
-                    fl(b, 'blog/europe-1.html', 'file', '#1 My Travels Through Europe So Far', '\u251C') +
-                    fl(b, 'blog/europe-2.html', 'file', '#2 From Greece to Oxford', '\u251C') +
-                    fl(b, 'blog/europe-3.html', 'file', '#3 Lady Margaret Hall, Oxford', '\u251C') +
-                    fl(b, 'blog/europe-4.html', 'file', '#4 Last Two Weeks of Europe', '\u251C') +
+                    fl(b, 'blog/europe-6.html', 'file', '#6 Fjords to Focaccias', '\u251C') +
                     fl(b, 'blog/europe-5.html', 'file', '#5 Through Oslo and Troms\u00F8 to Lofoten', '\u251C') +
-                    fl(b, 'blog/europe-6.html', 'file', '#6 Fjords to Focaccias', '\u2514'),
+                    fl(b, 'blog/europe-4.html', 'file', '#4 Last Two Weeks of Europe', '\u251C') +
+                    fl(b, 'blog/europe-3.html', 'file', '#3 Lady Margaret Hall, Oxford', '\u251C') +
+                    fl(b, 'blog/europe-2.html', 'file', '#2 From Greece to Oxford', '\u251C') +
+                    fl(b, 'blog/europe-1.html', 'file', '#1 My Travels Through Europe So Far', '\u2514'),
                 true) +
 
                 // writing section hidden until real PDFs are added; flip SHOW_WRITING to restore
