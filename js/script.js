@@ -258,7 +258,7 @@ function initFormValidation() {
     if (!form) return; // only on contact.html
 
     form.addEventListener('submit', function(event) {
-        event.preventDefault(); // no backend, just validate
+        event.preventDefault();
         let isValid = true;
 
         const name = form.querySelector('#contact-name');
@@ -280,15 +280,45 @@ function initFormValidation() {
             isValid = false;
         }
 
-        if (isValid) {
-            const success = form.querySelector('.form-success');
+        if (!isValid) return;
+
+        sendForm(form, {
+            type: 'contact',
+            name: name.value,
+            email: email.value,
+            message: message.value,
+        }, form.querySelector('.form-success'), message,
+           '> Message sent. Thanks, I\'ll get back to you soon.');
+    });
+}
+
+// posts a form to the Resend-backed Pages Function (functions/api/notify.js).
+// on failure the error shows under errorField so nothing typed is lost
+function sendForm(form, payload, success, errorField, successText) {
+    const button = form.querySelector('button[type="submit"]');
+    const honeypot = form.querySelector('[name="website"]');
+    payload.website = honeypot ? honeypot.value : '';
+
+    button.disabled = true;
+    fetch('/api/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+    })
+        .then(function(res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
             if (success) {
+                success.textContent = successText;
                 success.classList.add('form-success--visible');
-                success.textContent = '> Message sent successfully. Thank you! NOTE: not actually connected';
             }
             form.reset();
-        }
-    });
+        })
+        .catch(function() {
+            showFieldError(errorField, 'ERROR: Could not send right now. Please try again later.');
+        })
+        .finally(function() {
+            button.disabled = false;
+        });
 }
 
 // basic email regex - just checks for something@something.something
@@ -300,7 +330,8 @@ function isValidEmail(email) {
 // adds red border to field and shows error message below it
 function showFieldError(field, message) {
     field.classList.add('form-input--error');
-    const errorEl = field.parentElement.querySelector('.form-error');
+    const errorEl = field.parentElement.querySelector('.form-error') ||
+        field.closest('form').querySelector('.form-error');
     if (errorEl) {
         errorEl.textContent = message;
         errorEl.classList.add('form-error--visible');
@@ -353,11 +384,8 @@ function initSignupForm() {
             return;
         }
 
-        if (success) {
-            success.classList.add('form-success--visible');
-            success.textContent = '> Subscribed! You\'ll receive updates at ' + emailInput.value.trim() + ' NOTE: not actually connected';
-        }
-        form.reset();
+        sendForm(form, { type: 'subscribe', email: emailInput.value }, success, emailInput,
+            '> Subscribed! Updates will go to ' + emailInput.value.trim() + '.');
     });
 }
 
