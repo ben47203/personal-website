@@ -1,0 +1,15 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "personal-website",
+    "main": "worker/index.js",
+    "compatibility_date": "2026-12-01",
+    "assets": {
+        "directory": ".",
+        "binding": "ASSETS",
+        "run_worker_first": ["/api/*"]
+    },
+    // NOTIFY_TO / NOTIFY_FROM / RESEND_API_KEY live in the dashboard;
+    // keep_vars stops each deploy from wiping the plain-text ones
+    "keep_vars": true,
+    "observability": { "enabled": true }
+}

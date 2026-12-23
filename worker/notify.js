@@ -1,6 +1,6 @@
-// Cloudflare Pages Function: POST /api/notify
+// POST /api/notify (routed from worker/index.js)
 // Both site forms (contact + blog subscribe) post here; each submission is
-// emailed to NOTIFY_TO via Resend. Env vars (set in the Pages dashboard):
+// emailed to NOTIFY_TO via Resend. Env vars (Worker → Settings → Variables):
 //   RESEND_API_KEY  secret
 //   NOTIFY_TO       where notifications go
 //   NOTIFY_FROM     verified Resend sender, e.g. "Website <website@benjbryant.com>"
@@ -19,7 +19,7 @@ function clean(value, max) {
     return typeof value === 'string' ? value.trim().slice(0, max) : '';
 }
 
-export async function onRequestPost({ request, env }) {
+export async function handleNotify(request, env) {
     let data;
     try {
         data = await request.json();

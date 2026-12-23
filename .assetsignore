@@ -1,0 +1,13 @@
+# repo files that must not be served as static assets
+.git
+.github
+.gitignore
+.assetsignore
+.dev.vars
+.env*
+.wrangler
+.vercel*
+node_modules
+worker
+wrangler.jsonc
+**/.DS_Store

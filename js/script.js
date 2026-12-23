@@ -292,7 +292,7 @@ function initFormValidation() {
     });
 }
 
-// posts a form to the Resend-backed Pages Function (functions/api/notify.js).
+// posts a form to the Resend-backed Worker route (worker/notify.js).
 // on failure the error shows under errorField so nothing typed is lost
 function sendForm(form, payload, success, errorField, successText) {
     const button = form.querySelector('button[type="submit"]');
